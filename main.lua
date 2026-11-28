@@ -3,9 +3,14 @@ require "dependencias"
 
 ventana = { ancho = 240, alto = 136, escala = 3 }
 
+ajustes = { hud = true }
+ 
+
 MaqEstadoGlobal = MaqEstados{
+    ["titulo"] = function() return EstadoTitulo() end,
     ["menu"] = function() return EstadoMenu() end,
     ["sala"] = function() return EstadoSala() end,
+    ["opciones"] = function() return EstadoSettingas() end,
 }
 
 function love.load()
@@ -14,7 +19,7 @@ function love.load()
     love.graphics.setDefaultFilter("nearest", "nearest")
     lienzo = love.graphics.newCanvas(ventana.ancho, ventana.alto)
     love.keyboard.setKeyRepeat(true)   -- mantener flecha = seguir caminando
-    MaqEstadoGlobal:cambiar("menu")
+    MaqEstadoGlobal:cambiar("titulo")
 end
 
 function love.keypressed(key, scancode, repetida)

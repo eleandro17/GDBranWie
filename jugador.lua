@@ -1,5 +1,5 @@
--- Jugador mínimo: movimiento por pasos de 8 px (como tu proyecto base).
--- Tu Jugador completo (dash, daño) se puede traer de vuelta en las salas de mecánicas.
+-- Jugador mínimo: movimiento por pasos de 8 px (como en elproyecto base).
+-- Jugador completo (dash, daño) se puede traer de vuelta en las salas de mecánicas.
 Jugador = Class{}
 
 function Jugador:init(x, y, mundo)

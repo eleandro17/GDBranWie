@@ -1,6 +1,5 @@
 EstadoMenu = Class{__includes = Estado}
 
---  local TITULO = "Bran Wie GDD"   
 local VISIBLES = 6
 
 function EstadoMenu:ingresar()
@@ -19,8 +18,8 @@ function EstadoMenu:dibujar()
     local inicio = math.max(1, math.min(self.sel - 2, #SALAS - VISIBLES + 1))
     for i = inicio, math.min(#SALAS, inicio + VISIBLES - 1) do
         local y = 50 + (i - inicio) * 10
-        if i == self.sel then love.graphics.setColor(0.1, 0.8, 0.3) else love.graphics.setColor(0.2, 0.1, 1) end
-        love.graphics.print((i == self.sel and "> " or "  ") .. i .. ". " .. SALAS[i].titulo, 24, y)
+        if i == self.sel then love.graphics.setColor(0.1, 0.8, 0.3) else love.graphics.setColor(0.5, 0.3, 1) end
+        love.graphics.print((i == self.sel and "> " or "  ") .. i .. ". " .. SALAS[i].titulo, 12, y)
     end
     
      love.graphics.setColor(1, 1, 1)
@@ -38,5 +37,7 @@ function EstadoMenu:inputsJuego(key)
         MaqEstadoGlobal:cambiar("sala", { id = SALAS[self.sel].id })
     elseif key == "escape" then
         love.event.quit()
+    elseif key == "o" then
+        MaqEstadoGlobal:cambiar("opciones")
     end
 end

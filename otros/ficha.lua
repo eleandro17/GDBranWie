@@ -32,7 +32,14 @@ function Ficha:Dibujar(cerca)
         love.graphics.setColor(1, 1, 1)
     end
     if cerca then
-        love.graphics.setFont(fuentes.get(8))
-        love.graphics.printf("ESPACIO", self.posX - 30, self.posY - 16, 60, "center")
+        local img = cargarImagen("assets/spacebar.png", "nearest")
+        if img then
+            love.graphics.setColor(1, 1, 1)
+            love.graphics.draw(img, ventana.ancho - img:getWidth() - 6,
+                                    ventana.alto - 12 - img:getHeight() - 2)
+        else
+            love.graphics.setFont(fuentes.get(8))
+            love.graphics.printf("ESPACIO", 0, ventana.alto - 12 - 10, ventana.ancho - 6, "right")
+        end
     end
 end
