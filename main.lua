@@ -14,7 +14,7 @@ MaqEstadoGlobal = MaqEstados{
 }
 
 function love.load()
-    love.window.setTitle("GDD - High Concept")
+    love.window.setTitle("Braun Wie GDd- UXUIHUD")
     love.window.setMode(ventana.ancho * ventana.escala, ventana.alto * ventana.escala)
     love.graphics.setDefaultFilter("nearest", "nearest")
     lienzo = love.graphics.newCanvas(ventana.ancho, ventana.alto)

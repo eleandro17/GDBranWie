@@ -29,9 +29,9 @@ function EstadoTitulo:dibujar()
     -- love.graphics.setColor(1, 0.8, 0.3)
     -- love.graphics.printf(TITULO, 0, 34, ventana.ancho, "center")
 
-    love.graphics.setFont(fuentes.get(8))
+    -- love.graphics.setFont(fuentes.get(8))
     love.graphics.setColor(1, 1, 1)
-    love.graphics.printf(SUBTITULO, 0, 60, ventana.ancho, "center")
+    -- love.graphics.printf(SUBTITULO, 0, 60, ventana.ancho, "center")
 
     -- if math.floor(self.tiempo * 1.5) % 2 == 0 then       -- parpadea
     --     love.graphics.printf("PRESIONA ENTER", 0, 100, ventana.ancho, "center")

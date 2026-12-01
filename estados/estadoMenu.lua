@@ -17,9 +17,9 @@ function EstadoMenu:dibujar()
     love.graphics.setFont(fuentes.get(8))
     local inicio = math.max(1, math.min(self.sel - 2, #SALAS - VISIBLES + 1))
     for i = inicio, math.min(#SALAS, inicio + VISIBLES - 1) do
-        local y = 50 + (i - inicio) * 10
+        local y = 40 + (i - inicio) * 10
         if i == self.sel then love.graphics.setColor(0.1, 0.8, 0.3) else love.graphics.setColor(0.5, 0.3, 1) end
-        love.graphics.print((i == self.sel and "> " or "  ") .. i .. ". " .. SALAS[i].titulo, 12, y)
+        love.graphics.print((i == self.sel and "> " or "  ") .. i .. ". " .. SALAS[i].titulo, 18, y)
     end
     
      love.graphics.setColor(1, 1, 1)
@@ -37,7 +37,7 @@ function EstadoMenu:inputsJuego(key)
         MaqEstadoGlobal:cambiar("sala", { id = SALAS[self.sel].id })
     elseif key == "escape" then
         love.event.quit()
-    elseif key == "o" then
+    elseif key == "a" then
         MaqEstadoGlobal:cambiar("opciones")
     end
 end

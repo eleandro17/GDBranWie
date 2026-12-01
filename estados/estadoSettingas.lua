@@ -4,8 +4,9 @@
 EstadoSettingas = Class{__includes = EstadoSala}
 
 local SALA_OPCIONES = {
-    id = "opciones", titulo = "Opciones",
+    id = "opciones", titulo = "Ayuda",
     mapa = "mapa/opciones.lua",
+    musica = "assets/ambient_uxuihud.ogg",   
     entidades = {
         { tipo = "spawn", x = 28, y = 68 },
         { tipo = "npc", x = 124, y = 68, nombre = "Npc", animacion = { patron = "assets/anim2/uxuihud%d.png", frames = 6, fps = 6 },
@@ -16,7 +17,7 @@ local SALA_OPCIONES = {
               "C te muestra un cartelito con los controles.",
               "Con ESC volvés al menú.",
               "No es parte de mi rol ayudarte a resolver esta historia",
-              "Todo esta en orden, y según los designios"
+              "Todo esta en orden, y según los designios..."
           } },
     },
 }

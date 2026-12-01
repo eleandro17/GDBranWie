@@ -156,6 +156,7 @@ function EstadoSala:Hablar(p)
     self:AbrirDialogo(p.lineas, function()
         if p.entrega then
             inventario.agregar(p.entrega, p.clave)
+            sonar("assets/item.ogg")
             local receta = inventario.combinar()
             self:Avisar(receta and receta.mensaje or (p.nombre .. " te dio: " .. inventario.nombre(p.entrega)), 4)
         end
@@ -199,7 +200,8 @@ function EstadoSala:actualizar(dt)
         o:Actualizar(dt)
         if o:Tocado(self.jugador) then
             table.remove(self.objetos, i)
-            inventario.agregar(o.item, o.clave)
+            inventario.agregar(o.item, o.clave)              
+            sonar("assets/item.ogg")
             local receta = inventario.combinar()
             if receta then self:Avisar(receta.mensaje, 5)
             else self:Avisar("Encontraste: " .. inventario.nombre(o.item), 2.5) end
@@ -283,10 +285,12 @@ function EstadoSala:dibujar()
     local altoBarra = 0
     if ajustes.hud then
         -- barra superior: dónde estoy
-        love.graphics.setColor(0, 0, 0, 0.6)
+        love.graphics.setColor(paleta[15])
         love.graphics.rectangle("fill", 0, 0, ventana.ancho, 12)
-        love.graphics.setColor(1, 1, 1)
-        local titulo = (self.idx > 0) and string.format("%d/%d  %s", self.idx, #SALAS, self.sala.titulo) or self.sala.titulo
+        love.graphics.setColor(1,1,1)
+        --local titulo = (self.idx > 0) and string.format("%d/%d  %s", self.idx, #SALAS, self.sala.titulo) or self.sala.titulo
+        local titulo = self.sala.titulo
+        
         love.graphics.print(titulo, 4, 2)
 
         -- barra inferior: objetos que llevo
