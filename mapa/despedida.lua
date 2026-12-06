@@ -9,8 +9,8 @@ return {
   height = 17,
   tilewidth = 8,
   tileheight = 8,
-  nextlayerid = 7,
-  nextobjectid = 75,
+  nextlayerid = 8,
+  nextobjectid = 76,
   properties = {},
   tilesets = {
     {
@@ -220,6 +220,36 @@ return {
           y = 102.333,
           width = 14,
           height = 16,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {}
+        }
+      }
+    },
+    {
+      type = "objectgroup",
+      draworder = "topdown",
+      id = 7,
+      name = "ficha",
+      class = "",
+      visible = true,
+      opacity = 1,
+      offsetx = 0,
+      offsety = 0,
+      parallaxx = 1,
+      parallaxy = 1,
+      properties = {},
+      objects = {
+        {
+          id = 75,
+          name = "despedida",
+          type = "",
+          shape = "rectangle",
+          x = 26.5193,
+          y = 20.4711,
+          width = 8,
+          height = 8,
           rotation = 0,
           opacity = 1,
           visible = true,

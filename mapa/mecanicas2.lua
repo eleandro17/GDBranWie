@@ -9,8 +9,8 @@ return {
   height = 17,
   tilewidth = 8,
   tileheight = 8,
-  nextlayerid = 8,
-  nextobjectid = 74,
+  nextlayerid = 9,
+  nextobjectid = 76,
   properties = {},
   tilesets = {
     {
@@ -262,6 +262,36 @@ return {
           properties = {
             ["desde"] = "presentacion1"
           }
+        }
+      }
+    },
+    {
+      type = "objectgroup",
+      draworder = "topdown",
+      id = 8,
+      name = "ficha",
+      class = "",
+      visible = true,
+      opacity = 1,
+      offsetx = 0,
+      offsety = 0,
+      parallaxx = 1,
+      parallaxy = 1,
+      properties = {},
+      objects = {
+        {
+          id = 74,
+          name = "mecanicas2",
+          type = "",
+          shape = "rectangle",
+          x = 31.631,
+          y = 31.2148,
+          width = 8.74014,
+          height = 8.32394,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {}
         }
       }
     }

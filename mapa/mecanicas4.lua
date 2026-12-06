@@ -9,8 +9,8 @@ return {
   height = 17,
   tilewidth = 8,
   tileheight = 8,
-  nextlayerid = 7,
-  nextobjectid = 73,
+  nextlayerid = 8,
+  nextobjectid = 75,
   properties = {},
   tilesets = {
     {
@@ -174,6 +174,36 @@ return {
           y = 68.6667,
           width = 107.772,
           height = 51.0438,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {}
+        }
+      }
+    },
+    {
+      type = "objectgroup",
+      draworder = "topdown",
+      id = 7,
+      name = "ficha",
+      class = "",
+      visible = true,
+      opacity = 1,
+      offsetx = 0,
+      offsety = 0,
+      parallaxx = 1,
+      parallaxy = 1,
+      properties = {},
+      objects = {
+        {
+          id = 73,
+          name = "mecanicas4",
+          type = "",
+          shape = "rectangle",
+          x = 175.263,
+          y = 110.921,
+          width = 9.07895,
+          height = 9.07895,
           rotation = 0,
           opacity = 1,
           visible = true,

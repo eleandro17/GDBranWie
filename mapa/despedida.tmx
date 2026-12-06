@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="17" tilewidth="8" tileheight="8" infinite="0" nextlayerid="7" nextobjectid="75">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="17" tilewidth="8" tileheight="8" infinite="0" nextlayerid="8" nextobjectid="76">
  <editorsettings>
   <export target="despedida.lua" format="lua"/>
  </editorsettings>
@@ -39,5 +39,8 @@
  </objectgroup>
  <objectgroup id="6" name="spawn">
   <object id="71" x="25.8333" y="102.333" width="14" height="16"/>
+ </objectgroup>
+ <objectgroup id="7" name="ficha">
+  <object id="75" name="despedida" x="26.5193" y="20.4711" width="8" height="8"/>
  </objectgroup>
 </map>

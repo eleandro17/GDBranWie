@@ -2,6 +2,8 @@
 -- Fuente de la sala: un mapa de Tiled (s.mapa) o una sala generada (sin mapa).
 EstadoSala = Class{__includes = Estado}
 
+ajustes = ajustes or { hud = true }   -- se define en main.lua; esto evita errores si falta
+
 local function indiceSala(id)
     for i, s in ipairs(SALAS) do
         if s.id == id then return i end
@@ -11,8 +13,7 @@ end
 -- ================= CARGA =================
 function EstadoSala:ingresar(parametros)
     parametros = parametros or {}
-    
-        if parametros.sala then                 -- sala suelta (por ejemplo, las opciones)
+    if parametros.sala then                 -- sala suelta (por ejemplo, la ayuda)
         self.idx, self.sala = 0, parametros.sala
     else
         self.idx = assert(indiceSala(parametros.id), "Sala inexistente: " .. tostring(parametros.id))
@@ -58,7 +59,7 @@ function EstadoSala:ingresar(parametros)
     self.tiempoEntrada = 0.5                          -- ignora la tecla mantenida al entrar
     self.enPuerta = self:PuertaBajoJugador() ~= nil   -- apareció sobre una puerta
 
-    musica.poner(self.sala.musica)
+    musica.poner(self.sala.musica, self.sala.volumen)
     -- la animacao de branwie 3D
     self.anim = self.sala.animacion and Animacion(self.sala.animacion) or nil
 
@@ -100,14 +101,9 @@ function EstadoSala:CargarMapa()
                         end
 
                         local nombre = (o.name ~= "") and o.name or nil
-                        local contenido = p.contenido
-                        if tipo == "objeto" and nombre then
-                            for clave in pairs(CONTENIDO) do
-                                if clave:lower() == nombre:lower() then
-                                    tipo, contenido = "ficha", clave   -- ignora mayúsculas
-                                    break
-                                end
-                            end
+                        local contenido = p.contenido or nombre
+                        if tipo == "objeto" and nombre and CONTENIDO[nombre] then
+                            tipo, contenido = "ficha", nombre   -- un Name que existe en contenido.lua es una ficha
                         end
 
                         table.insert(lista, { tipo = tipo, x = x, y = y,
@@ -120,8 +116,15 @@ function EstadoSala:CargarMapa()
             end
         end
 
-        -- lo que definiste en salas.lua (fichas, objetos, npcs...) se suma a lo de Tiled
-        for _, e in ipairs(s.entidades or {}) do table.insert(lista, e) end
+        -- lo que definiste en salas.lua (fichas, objetos, npcs...) se suma a lo de Tiled.
+        -- Si el mapa trae sus propias fichas (capa "ficha"), se ignoran las de salas.lua.
+        local fichasEnMapa = false
+        for _, e in ipairs(lista) do
+            if e.tipo == "ficha" then fichasEnMapa = true end
+        end
+        for _, e in ipairs(s.entidades or {}) do
+            if not (fichasEnMapa and e.tipo == "ficha") then table.insert(lista, e) end
+        end
         return lista
     end
 
@@ -156,7 +159,6 @@ function EstadoSala:Hablar(p)
     self:AbrirDialogo(p.lineas, function()
         if p.entrega then
             inventario.agregar(p.entrega, p.clave)
-            sonar("assets/item.ogg")
             local receta = inventario.combinar()
             self:Avisar(receta and receta.mensaje or (p.nombre .. " te dio: " .. inventario.nombre(p.entrega)), 4)
         end
@@ -200,8 +202,8 @@ function EstadoSala:actualizar(dt)
         o:Actualizar(dt)
         if o:Tocado(self.jugador) then
             table.remove(self.objetos, i)
-            inventario.agregar(o.item, o.clave)              
-            sonar("assets/item.ogg")
+            inventario.agregar(o.item, o.clave)
+            if sonar then sonar("assets/item.ogg") end
             local receta = inventario.combinar()
             if receta then self:Avisar(receta.mensaje, 5)
             else self:Avisar("Encontraste: " .. inventario.nombre(o.item), 2.5) end
@@ -238,7 +240,6 @@ function EstadoSala:ChequearPuertas()
         return
     end
     local destino = self.sala.siguiente or p.destino
-    print(self.sala.id .. " -> " .. tostring(destino))
 
     if destino == self.sala.id then
         self:Avisar("(la puerta apunta a esta sala)", 3)
@@ -279,21 +280,18 @@ function EstadoSala:dibujar()
     self.jugador:Dibujar()
     self.camara:detach()
 
-    -- HUD: dónde estoy
-       -- HUD (se apaga y se prende con H)
+    -- HUD (se apaga y se prende con H)
     love.graphics.setFont(fuentes.get(8))
     local altoBarra = 0
     if ajustes.hud then
         -- barra superior: dónde estoy
-        love.graphics.setColor(paleta[15])
+        love.graphics.setColor(0, 0, 0, 0.6)
         love.graphics.rectangle("fill", 0, 0, ventana.ancho, 12)
-        love.graphics.setColor(1,1,1)
-        --local titulo = (self.idx > 0) and string.format("%d/%d  %s", self.idx, #SALAS, self.sala.titulo) or self.sala.titulo
-        local titulo = self.sala.titulo
-        
+        love.graphics.setColor(1, 1, 1)
+        local titulo = (self.idx > 0) and string.format("%d/%d  %s", self.idx, #SALAS, self.sala.titulo) or self.sala.titulo
         love.graphics.print(titulo, 4, 2)
 
-        -- barra inferior: objetos que llevo
+        -- barra inferior: objetos que llevo (ícono assets/item_<id>.png; si no existe, el nombre)
         altoBarra = 12
         if #inventario.items > 0 then
             altoBarra = 20
@@ -303,7 +301,7 @@ function EstadoSala:dibujar()
             for _, id in ipairs(inventario.items) do
                 local img = cargarImagen("assets/item_" .. id .. ".png", "nearest")
                 if img then
-                    local esc = math.min(1, 16 / img:getHeight())
+                    local esc = math.min(1, 16 / img:getHeight())   -- como máximo 16 px de alto
                     love.graphics.setColor(1, 1, 1)
                     love.graphics.draw(img, x, ventana.alto - altoBarra + (altoBarra - img:getHeight() * esc) / 2, 0, esc, esc)
                     x = x + img:getWidth() * esc + 3
@@ -335,8 +333,6 @@ function EstadoSala:dibujar()
     -- ayuda de controles (mientras se mantiene apretada la C)
     if love.keyboard.isDown("c") then self:DibujarControles() end
 
-    
-    
     -- diálogo
     if self.dialogo then
         local y = ventana.alto - 44
@@ -423,11 +419,12 @@ function EstadoSala:inputsJuego(key, repetida)
         return
     end
 
+    -- H: apagar / prender el HUD
     if key == "h" then
         if not repetida then ajustes.hud = not ajustes.hud end
         return
     end
-    
+
     if repetida and self.tiempoEntrada > 0 then return end
     local dx, dy = 0, 0
     if key == "left" then dx = -1
