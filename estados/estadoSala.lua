@@ -307,13 +307,13 @@ function EstadoSala:dibujar()
                     x = x + img:getWidth() * esc + 3
                 else
                     local nombre = inventario.nombre(id)
-                    love.graphics.setColor(1, 0.8, 0.3)
+                    love.graphics.setColor(paleta[15])
                     love.graphics.print(nombre, x, ventana.alto - 14)
                     x = x + fuentes.get(8):getWidth(nombre) + 6
                 end
             end
             if inventario.puedeTransformar() then
-                love.graphics.setColor(0.4, 0.9, 1)
+                love.graphics.setColor(paleta[7])
                 love.graphics.printf("[T]", 0, ventana.alto - 14, ventana.ancho - 4, "right")
             end
             love.graphics.setColor(1, 1, 1)

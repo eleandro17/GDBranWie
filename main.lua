@@ -3,14 +3,15 @@ require "dependencias"
 
 ventana = { ancho = 240, alto = 136, escala = 3 }
 
-ajustes = { hud = true }
+ajustes = { hud = true, volumen = 1 }
  
 
 MaqEstadoGlobal = MaqEstados{
     ["titulo"] = function() return EstadoTitulo() end,
     ["menu"] = function() return EstadoMenu() end,
     ["sala"] = function() return EstadoSala() end,
-    ["opciones"] = function() return EstadoSettingas() end,
+    ["opciones"] = function() return EstadoSettingas() end, -- cambiar por el id por AYUDA
+    ["config"] = function() return EstadoOpciones() end,
 }
 
 function love.load()

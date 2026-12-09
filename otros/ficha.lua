@@ -39,9 +39,9 @@ function Ficha:Dibujar(cerca)
         local q = self.quads[math.floor(self.tiempo * FPS) % FRAMES + 1]
         love.graphics.draw(self.tex, q, redondear(self.posX), redondear(y), 0, 1, 1, self.fw / 2, self.fh / 2)
     else
-        love.graphics.setColor(1, 0.8, 0.3)
+        love.graphics.setColor(paleta[1])
         love.graphics.rectangle("fill", redondear(self.posX) - 4, redondear(y) - 4, 8, 8)
-        love.graphics.setColor(0.1, 0.1, 0.1)
+        love.graphics.setColor(paleta[4])
         love.graphics.rectangle("line", redondear(self.posX) - 4, redondear(y) - 4, 8, 8)
         love.graphics.setColor(1, 1, 1)
     end

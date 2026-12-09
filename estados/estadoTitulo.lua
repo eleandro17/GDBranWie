@@ -3,7 +3,7 @@
 EstadoTitulo = Class{__includes = Estado}
 
 local TITULO    = "BRANWIE GDd"          
-local SUBTITULO = "un GDD jugable"
+-- local SUBTITULO = "un GDD jugable"
 local AUTOR     = "Emilio Leandro Gómez Viera"
 
 function EstadoTitulo:ingresar()
@@ -38,5 +38,7 @@ function EstadoTitulo:inputsJuego(key, repetida)
         MaqEstadoGlobal:cambiar("menu")
     elseif key == "escape" then
         love.event.quit()
+    elseif key == "o" then
+        MaqEstadoGlobal:cambiar("config")    
     end
 end

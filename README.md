@@ -30,12 +30,14 @@ También se puede abrir el archivo `GDD.love`: en Linux con `love GDD.love`, y e
 | `O` | Abrir el enlace de la ficha (dentro de una ficha) |
 | Esc | Cerrar la ficha o el diálogo, o volver al menú |
 | Enter | Entrar a la sala elegida (menú) / pasar del título al menú |
+| `O` | Abrir las opciones (en el título) |
 
 ## Pantallas
  
 | Pantalla | Qué es |
 |---|---|
 | **Título** | Se ve al abrir el juego. Enter o Espacio pasan al menú. |
+| **Opciones** | Se abre con `O` desde el título. Ajusta el volumen de la música de fondo. |
 | **Menú** | Lista las salas y permite saltar a cualquiera. La tecla `A` abre la ayuda. |
 | **Ayuda** | Una sala con un NPC que explica el HUD y los controles con diálogos. Esc vuelve al menú. |
 | **Juego** | El recorrido por las salas, con su HUD. |

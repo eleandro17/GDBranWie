@@ -14,7 +14,7 @@ end
 
 function FichaLarga:Abrir(id)
     self.contenido = CONTENIDO[id] or {
-        titulo = "Falta contenido",
+        titulo = "cuatrocientoscuatro",
         paginas = { { texto = "No existe CONTENIDO['" .. tostring(id) .. "'] en datos/contenido.lua" } },
     }
     self.pagina = 1
@@ -46,11 +46,11 @@ function FichaLarga:Dibujar(ventana)
     local p = c.paginas[self.pagina]
     local fuenteAnterior = love.graphics.getFont()
 
-    love.graphics.setColor(0, 0, 0, 0.85)
+    love.graphics.setColor(paleta[4])
     love.graphics.rectangle("fill", 0, 0, W, H)
-    love.graphics.setColor(0.08, 0.07, 0.12)
+    love.graphics.setColor(paleta[5])
     love.graphics.rectangle("fill", MARGEN, MARGEN, W - 2 * MARGEN, H - 2 * MARGEN)
-    love.graphics.setColor(1, 1, 1)
+    love.graphics.setColor(paleta[6])
     love.graphics.rectangle("line", MARGEN, MARGEN, W - 2 * MARGEN, H - 2 * MARGEN)
 
     local x, y, w = MARGEN + 16, MARGEN + 16, W - 2 * MARGEN - 32
@@ -78,7 +78,7 @@ function FichaLarga:Dibujar(ventana)
             love.graphics.setColor(1, 1, 1)
             love.graphics.draw(img, zx + (zw - iw) / 2, y + (zh - ih) / 2, 0, s, s)
         else
-            love.graphics.setColor(0.5, 0.5, 0.6)
+            love.graphics.setColor(paleta[15])
             love.graphics.rectangle("line", zx, y, zw, zh)
             love.graphics.setFont(fuentes.get(TAM_PIE))
             love.graphics.printf("(falta " .. p.imagen .. ")", zx + 8, y + 8, zw - 16, "left")
@@ -86,16 +86,14 @@ function FichaLarga:Dibujar(ventana)
     end
     if p.texto then
         love.graphics.setFont(fuentes.get(TAM_TEXTO))
-        love.graphics.setColor(1, 1, 1)
+        love.graphics.setColor(paleta[14])
         love.graphics.printf(p.texto, x, y, anchoTexto, "left")
     end
-    -- love.graphics.setFont(fuentes.get(TAM_TEXTO))
-    -- love.graphics.setColor(1, 1, 1)
-    -- love.graphics.printf(p.texto or "", x, y, anchoTexto, "left")
+    
 
     -- pie
     love.graphics.setFont(fuentes.get(TAM_PIE))
-    love.graphics.setColor(0.6, 0.6, 0.7)
+    love.graphics.setColor(paleta[13])
     local pie = string.format("%d/%d  [<][>] mover  [ESPACIO] %s  [ESC] cerrar",
                               self.pagina, n, self.pagina < n and "siguiente" or "cerrar")
     if c.url then pie = pie .. "  [O] abrir enlace" end
