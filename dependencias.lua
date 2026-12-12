@@ -24,9 +24,11 @@ require "estados.estadoTitulo"
 require "estados.estadoOpciones"
 require "estados.estadoSala"
 require "estados.estadoSettingas"
+require "estados.estadoCreditos"
 require "animacion"
 
 SALAS     = require "datos.salas"
 CONTENIDO = require "datos.contenido"
 COMBINACIONES = require "datos.combinaciones"
 TRANSFORMACIONES = require "datos.transformaciones"       -- junto a SALAS y CONTENIDO
+NPCS = require "datos.npcs"

@@ -94,7 +94,7 @@ function EstadoSala:CargarMapa()
                         if not tipo or tipo == "" then tipo = capa.name end  -- la capa dice qué es
 
                         local x, y = o.x, o.y   -- la puerta usa su esquina
-                        if tipo ~= "puerta" then  -- spawn, ficha y objeto: centro del tile
+                        if tipo ~= "puerta" then  -- spawn, ficha, objeto y npc: centro del tile
                             local cx = o.x + (o.width or 0) / 2
                             local cy = o.y + (o.height or 0) / 2
                             x, y = math.floor(cx / 8) * 8 + 4, math.floor(cy / 8) * 8 + 4
@@ -106,24 +106,27 @@ function EstadoSala:CargarMapa()
                             tipo, contenido = "ficha", nombre   -- un Name que existe en contenido.lua es una ficha
                         end
 
-                        table.insert(lista, { tipo = tipo, x = x, y = y,
+                        local entrada = { tipo = tipo, x = x, y = y,
                             w = (o.width and o.width > 0) and o.width or 8,
                             h = (o.height and o.height > 0) and o.height or 8,
                             contenido = contenido, destino = p.destino,
-                            desde = p.desde, sprite = p.sprite, item = p.item or nombre })
+                            desde = p.desde, sprite = p.sprite, item = p.item or nombre }
+                        if tipo == "npc" and nombre and NPCS[nombre] then
+                            for k, v in pairs(NPCS[nombre]) do entrada[k] = v end   -- sprite, líneas, entrega...
+                            entrada.nombre = nombre
+                        end
+                        table.insert(lista, entrada)
                     end
                 end
             end
         end
 
-        -- lo que definiste en salas.lua (fichas, objetos, npcs...) se suma a lo de Tiled.
-        -- Si el mapa trae sus propias fichas (capa "ficha"), se ignoran las de salas.lua.
-        local fichasEnMapa = false
-        for _, e in ipairs(lista) do
-            if e.tipo == "ficha" then fichasEnMapa = true end
-        end
+        -- si el mapa trae sus propias fichas o NPC, se ignoran los de salas.lua (así no se duplican)
+        local enMapa = {}
+        for _, e in ipairs(lista) do enMapa[e.tipo] = true end
         for _, e in ipairs(s.entidades or {}) do
-            if not (fichasEnMapa and e.tipo == "ficha") then table.insert(lista, e) end
+            local duplicado = enMapa[e.tipo] and (e.tipo == "ficha" or e.tipo == "npc")
+            if not duplicado then table.insert(lista, e) end
         end
         return lista
     end
@@ -139,7 +142,6 @@ function EstadoSala:CargarMapa()
     for _, r in ipairs(s.paredes or {}) do agregarPared(self, r[1], r[2], r[3], r[4]) end
     return s.entidades or {}
 end
-
 -- ================= AVISOS Y DIALOGOS =================
 function EstadoSala:Avisar(texto, segundos)
     self.aviso, self.tiempoAviso = texto, segundos or 2
@@ -239,8 +241,13 @@ function EstadoSala:ChequearPuertas()
         end
         return
     end
-    local destino = self.sala.siguiente or p.destino
 
+    if self.sala.creditos then
+        MaqEstadoGlobal:cambiar("creditos")
+        return
+    end
+
+    local destino = self.sala.siguiente or p.destino
     if destino == self.sala.id then
         self:Avisar("(la puerta apunta a esta sala)", 3)
     elseif indiceSala(destino) then

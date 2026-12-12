@@ -11,6 +11,7 @@ local function ficha(tx, ty, contenido) return { tipo = "ficha", x = centro(tx),
 local function spawn(tx, ty, desde)     return { tipo = "spawn", x = centro(tx), y = centro(ty), desde = desde } end
 local function puerta(tx, ty, destino)  return { tipo = "puerta", x = tx * T, y = ty * T, w = T, h = T, destino = destino } end
 local MUSICA_B = "assets/fm1_coral.ogg"
+local MUSICA_C = MUSICA_B       -- cambiar por "assets/archivo.ogg"
 
 -- zona invisible: al pisarla se abre un diálogo (texto puede ser un string o una lista de strings)
 local function disparador(tx, ty, tw, th, texto)
@@ -90,7 +91,7 @@ local lista = {
     sala("nivelB3", "Nivel B3", {}, { mapa = "mapa/nivelB3.lua", siguiente = "nivelB4", musica = MUSICA_B }),
 
     sala("nivelB4", "Nivel B4",
-        { npc(6, 4, { nombre = "kolke", sprite = "assets/kolke.png",
+        { npc(12, 6, { nombre = "kolke", sprite = "assets/kolke.png",
                       tira = { frames = 2, fps = 2 },
                       lineas = {
                           "Y...? Pensaste? Por qué GemInI esta en inglés?",
@@ -104,14 +105,20 @@ local lista = {
     sala("nivelB5", "Nivel B5", {}, { mapa = "mapa/nivelB5.lua", siguiente = "nivelB6", musica = MUSICA_B }),
     sala("nivelB6", "Nivel B6", {}, { mapa = "mapa/nivelB6.lua", siguiente = "nivelB7", musica = MUSICA_B }),
     sala("nivelB7", "Nivel B7", {}, { mapa = "mapa/nivelB7.lua", siguiente = "nivelB8", musica = MUSICA_B }),
-    sala("nivelB8", "Nivel B8", {}, { mapa = "mapa/nivelB8.lua", musica = MUSICA_B }),   -- última del recorrido
-}
+    sala("nivelB8", "Nivel B8", {}, { mapa = "mapa/nivelB8.lua", siguiente = "nivelC1", musica = MUSICA_B }),   
+    -- ===== SERIE C: cierre del relato =====
+        sala("nivelC1", "Nivel C1",{} ,{ mapa = "mapa/nivelC1.lua", siguiente = "nivelC2", musica = MUSICA_C }),
+    sala("nivelC2", "Nivel C2", {}, { mapa = "mapa/nivelC2.lua", siguiente = "nivelC3", musica = MUSICA_C }),
+    sala("nivelC3", "Nivel C3", {}, { mapa = "mapa/nivelC3.lua", siguiente = "nivelC4", musica = MUSICA_C }),
+    sala("nivelC4", "Nivel C4", {}, { mapa = "mapa/nivelC4.lua", musica = MUSICA_C, creditos = true }),   -- última del relato
+    }
 
 -- Salas cuyo mapa aún no existe: spawn y puerta provisorios
 for _, s in ipairs(lista) do
     if not love.filesystem.getInfo(s.mapa) then
         table.insert(s.entidades, spawn(3, 8))
         if s.siguiente then table.insert(s.entidades, puerta(28, 8, s.siguiente)) end
+        if s.siguiente or s.creditos then table.insert(s.entidades, puerta(28, 8, s.siguiente)) end
     end
 end
 

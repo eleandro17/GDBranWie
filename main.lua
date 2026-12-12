@@ -12,6 +12,7 @@ MaqEstadoGlobal = MaqEstados{
     ["sala"] = function() return EstadoSala() end,
     ["opciones"] = function() return EstadoSettingas() end, -- cambiar por el id por AYUDA
     ["config"] = function() return EstadoOpciones() end,
+    ["creditos"] = function() return EstadoCreditos() end,
 }
 
 function love.load()

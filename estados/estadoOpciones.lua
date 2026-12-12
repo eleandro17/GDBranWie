@@ -36,7 +36,7 @@ function EstadoOpciones:DibujarBarra(n)
         -- si no entran en pantalla, se achican todos juntos
         local total = PASOS * self.iw + (PASOS - 1) * SEP
         local esc = 1
-        if total > ventana.ancho - 16 then esc = (ventana.ancho - 16) / total end
+        if total > ventana.ancho - 14 then esc = (ventana.ancho - 16) / total end
         local w = self.iw * esc
         local paso = w + SEP * esc
         local x0 = math.floor((ventana.ancho - (PASOS * w + (PASOS - 1) * SEP * esc)) / 2)
@@ -89,7 +89,7 @@ function EstadoOpciones:dibujar()
         -- love.graphics.printf("OPCIONES", 0, 14, ventana.ancho, "center")
         -- love.graphics.setFont(fuentes.get(8))
         -- love.graphics.setColor(1, 1, 1)
-        love.graphics.printf("SONIDO de AMBIENTE", 0, BARRA_Y - 16, ventana.ancho, "center")
+        --love.graphics.printf("SONIDO de AMBIENTE", 0, BARRA_Y - 16, ventana.ancho, "center")
     end
 
     self:DibujarBarra(n)
@@ -97,9 +97,11 @@ function EstadoOpciones:dibujar()
     if textos then
         love.graphics.setFont(fuentes.get(8))
         love.graphics.setColor(paleta[4])
-        love.graphics.printf(string.format("%d%%", n * 10), 0, BARRA_Y + 16, ventana.ancho, "center")
+        
+        local bajada = self.icono and (self.ih + 8) or 16
+        love.graphics.printf(string.format("%d%%", n * 10), 0, BARRA_Y + bajada, ventana.ancho, "center")
         love.graphics.setColor(0.6, 0.6, 0.7)
-        love.graphics.printf("IZQ/DER cambiar  ESC volver", 0, 120, ventana.ancho, "center")
+        --love.graphics.printf("IZQ/DER cambiar  ESC volver", 0, 120, ventana.ancho, "center")
         love.graphics.setColor(1, 1, 1)
     end
 

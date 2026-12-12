@@ -19,6 +19,18 @@ function Jugador:init(x, y, mundo)
         end
         self.spriteOrigX, self.spriteOrigY = fw / 2, fh / 2
     end
+        -- aspecto con la Linghera puesta (assets/branwielinyera.png)
+    self.texL = cargarImagen("assets/branwielinyera.png", "nearest")
+    self.cuadrosL = {}
+    if self.texL then
+        -- cantidad de cuadros según la forma de la imagen (cuadros cuadrados: 32x16 son 2, 16x16 es 1)
+        self.framesL = math.max(1, math.floor(self.texL:getWidth() / self.texL:getHeight() + 0.5))
+        local fw, fh = self.texL:getWidth() / self.framesL, self.texL:getHeight()
+        for i = 1, self.framesL do
+            self.cuadrosL[i] = love.graphics.newQuad((i - 1) * fw, 0, fw, fh, self.texL:getDimensions())
+        end
+        self.origLX, self.origLY = fw / 2, fh / 2
+    end
     self.mundo = mundo
     mundo:add(self, x - self.origX, y - self.origY, self.ancho, self.alto)
 end
@@ -46,7 +58,13 @@ function Jugador:Mover(dx, dy)
 end
 
 function Jugador:Dibujar()
-    if self.tex then
+    local conLinghera = self.texL and inventario.tiene("lingera")
+    love.graphics.setColor(1, 1, 1)
+    if conLinghera then
+        local q = self.cuadrosL[(self.frame - 1) % self.framesL + 1]
+        love.graphics.draw(self.texL, q, redondear(self.posX), redondear(self.posY), 0, 1, 1,
+            self.origLX, self.origLY)
+    elseif self.tex then
         love.graphics.draw(self.tex, self.cuadros[self.frame],
             redondear(self.posX), redondear(self.posY), 0, 1, 1,
             self.spriteOrigX, self.spriteOrigY)
