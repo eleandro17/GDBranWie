@@ -52,21 +52,21 @@ end
 
 function EstadoCreditos:dibujar()
     love.graphics.setCanvas(lienzo)
-    love.graphics.clear(0.1, 0.09, 0.14)
+    love.graphics.clear(paleta[16])
     love.graphics.setFont(fuentes.get(8))
 
     for i, l in ipairs(LINEAS) do
         local y = ventana.alto - self.desplazamiento + (i - 1) * LH
         if y > -LH and y < ventana.alto then
-            if l[2] == "titulo" then love.graphics.setColor(1, 0.8, 0.3)
-            elseif l[2] == "sub" then love.graphics.setColor(0.6, 0.6, 0.7)
+            if l[2] == "titulo" then love.graphics.setColor(paleta[9])
+            elseif l[2] == "sub" then love.graphics.setColor(paleta[10])
             else love.graphics.setColor(1, 1, 1) end
             love.graphics.printf(l[1], 0, math.floor(y), ventana.ancho, "center")
         end
     end
 
     if self.desplazamiento >= self.maximo and math.floor(self.reloj * 1.5) % 2 == 0 then
-        love.graphics.setColor(0.6, 0.6, 0.7)
+        love.graphics.setColor(paleta[8])
         love.graphics.printf("ENTER para volver", 0, 122, ventana.ancho, "center")
     end
     love.graphics.setColor(1, 1, 1)

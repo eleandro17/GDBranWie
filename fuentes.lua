@@ -11,3 +11,10 @@ function fuentes.get(tam)
     end
     return fuentes.cache[tam]
 end
+
+-- Fuente para texto dibujado a resolución de ventana (fuera del lienzo).
+-- tamCanvas: alto deseado medido en píxeles del lienzo.
+function fuentes.ventana(tamCanvas)
+    local px = math.max(8, math.floor(tamCanvas * ventana.escala / 8 + 0.5) * 8)
+    return fuentes.get(px)
+end

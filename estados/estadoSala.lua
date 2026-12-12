@@ -287,72 +287,18 @@ function EstadoSala:dibujar()
     self.jugador:Dibujar()
     self.camara:detach()
 
-    -- HUD (se apaga y se prende con H)
-    love.graphics.setFont(fuentes.get(8))
-    local altoBarra = 0
-    if ajustes.hud then
-        -- barra superior: dónde estoy
-        love.graphics.setColor(0, 0, 0, 0.6)
-        love.graphics.rectangle("fill", 0, 0, ventana.ancho, 12)
-        love.graphics.setColor(1, 1, 1)
-        local titulo = (self.idx > 0) and string.format("%d/%d  %s", self.idx, #SALAS, self.sala.titulo) or self.sala.titulo
-        love.graphics.print(titulo, 4, 2)
-
-        -- barra inferior: objetos que llevo (ícono assets/item_<id>.png; si no existe, el nombre)
-        altoBarra = 12
-        if #inventario.items > 0 then
-            altoBarra = 20
-            love.graphics.setColor(0, 0, 0, 0.6)
-            love.graphics.rectangle("fill", 0, ventana.alto - altoBarra, ventana.ancho, altoBarra)
-            local x = 4
-            for _, id in ipairs(inventario.items) do
-                local img = cargarImagen("assets/item_" .. id .. ".png", "nearest")
-                if img then
-                    local esc = math.min(1, 16 / img:getHeight())   -- como máximo 16 px de alto
-                    love.graphics.setColor(1, 1, 1)
-                    love.graphics.draw(img, x, ventana.alto - altoBarra + (altoBarra - img:getHeight() * esc) / 2, 0, esc, esc)
-                    x = x + img:getWidth() * esc + 3
-                else
-                    local nombre = inventario.nombre(id)
-                    love.graphics.setColor(paleta[15])
-                    love.graphics.print(nombre, x, ventana.alto - 14)
-                    x = x + fuentes.get(8):getWidth(nombre) + 6
-                end
-            end
-            if inventario.puedeTransformar() then
-                love.graphics.setColor(paleta[7])
-                love.graphics.printf("[T]", 0, ventana.alto - 14, ventana.ancho - 4, "right")
-            end
-            love.graphics.setColor(1, 1, 1)
-        end
-    end
-
-    -- aviso
-    if self.tiempoAviso > 0 then
-        local y = ventana.alto - altoBarra - 24
-        love.graphics.setColor(0, 0, 0, 0.8)
-        love.graphics.rectangle("fill", 4, y, ventana.ancho - 8, 22)
-        love.graphics.setColor(1, 1, 1)
-        love.graphics.rectangle("line", 4, y, ventana.ancho - 8, 22)
-        love.graphics.printf(self.aviso, 8, y + 3, ventana.ancho - 16, "center")
-    end
-
-    -- ayuda de controles (mientras se mantiene apretada la C)
+        -- ayuda de controles (mientras se mantiene apretada la C): va en el lienzo
     if love.keyboard.isDown("c") then self:DibujarControles() end
 
-    -- diálogo
-    if self.dialogo then
-        local y = ventana.alto - 44
-        love.graphics.setColor(0, 0, 0, 0.9)
-        love.graphics.rectangle("fill", 4, y, ventana.ancho - 8, 40)
-        love.graphics.setColor(1, 1, 1)
-        love.graphics.rectangle("line", 4, y, ventana.ancho - 8, 40)
-        love.graphics.printf(self.dialogo.lineas[self.dialogo.i], 10, y + 5, ventana.ancho - 20, "left")
-    end
-
     love.graphics.setCanvas()
-    love.graphics.draw(lienzo, 0, 0, 0, ventana.escala, ventana.escala)
+    love.graphics.draw(lienzo, ventana.ox, ventana.oy, 0, ventana.escala, ventana.escala)
+
+    -- HUD, avisos y diálogos: a resolución de ventana
+    love.graphics.push()
+    love.graphics.translate(ventana.ox, ventana.oy)
+    hudSala.dibujar(self)
     self.panel:Dibujar(ventana)
+    love.graphics.pop()
 end
 
 function EstadoSala:DibujarControles()

@@ -8,6 +8,7 @@ require "utilidades"
 require "inventario"        --
 
 require "fuentes"
+require "hudSala"
 require "musica"
 require "jugador"
 require "otros.ficha"
