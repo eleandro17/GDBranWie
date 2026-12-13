@@ -42,8 +42,8 @@ function EstadoSala:ingresar(parametros)
                 table.insert(self.objetos, Objeto(e.x, e.y, e.item, e.sprite, clave))
             end
         elseif e.tipo == "disparador" then
-            table.insert(self.disparadores, { x = e.x, y = e.y, w = e.w or 8, h = e.h or 8,
-                                              texto = e.texto, usado = false })
+                table.insert(self.disparadores, { x = e.x, y = e.y, w = e.w or 8, h = e.h or 8,
+                                              texto = e.texto, visible = e.visible, usado = false })
         elseif e.tipo == "npc" then
             e.clave = self.sala.id .. ":" .. (e.nombre or "npc")
             table.insert(self.personajes, Personaje(e.x, e.y, e))
@@ -280,6 +280,14 @@ function EstadoSala:dibujar()
     end
 
     if self.anim then self.anim:Dibujar(self.anchoPx, self.altoPx) end
+    -- zonas que abren un diálogo: recuadro que pulsa, hasta que se usan
+    for _, d in ipairs(self.disparadores) do
+        if d.visible and not d.usado then
+            local a = 0.5 + 0.5 * math.sin(love.timer.getTime() * 4)
+            love.graphics.setColor(1, 0.8, 0.3, 0.1 + 0.15 * a)
+            love.graphics.rectangle("fill", d.x, d.y, d.w, d.h)
+                    end
+    end
     love.graphics.setColor(1, 1, 1)
     for _, o in ipairs(self.objetos) do o:Dibujar() end
     for _, f in ipairs(self.fichas) do f:Dibujar(f == self.cerca) end

@@ -57,14 +57,18 @@ return {
         titulo = "Y lo visual...",
         paginas = { { texto = "La paleta esta pensada para ser simbólicamente pertinente a la narrativa", imagen = "assets/jugador.png", filtro = "nearest" } },
     },
-    paleta2 = {
-    titulo = "Esto es asi",
-    paginas = {
-        { imagen = "assets/lapaleta1.png", filtro = "nearest" },
-        { imagen = "assets/lapaleta2.png", filtro = "nearest" },
-        { imagen = "assets/lapaleta3.png", filtro = "nearest" },
+     paleta2 = {
+        titulo = "Esto es asi",
+        paginas = {
+            { imagen = "assets/lapaleta1.png", filtro = "nearest" },
+            { imagen = "assets/lapaleta2.png", filtro = "nearest" },
+            { imagen = "assets/lapaleta3.png", filtro = "nearest" },
+        },
     },
-},
+    visionarte = {
+        titulo = "Vision de Arte",
+        paginas = { { texto = "Acá se piensa el arte como un todo, la imagen, el sonido", imagen = "assets/jugador.png", filtro = "nearest" } },
+    },
     musica = {
         titulo = "Diseño sonoro",
         paginas = { { texto = " Se utilizan sonidos apuntando a la creacion de un paisaje imaginario y desde la necesidad de narrar lo propio. Sintesis digital y Grabaciones de campo en evocación de un entorno íntimo" } },

@@ -14,9 +14,12 @@ local MUSICA_B = "assets/fm1_coral.ogg"
 local MUSICA_C = MUSICA_B       -- cambiar por "assets/archivo.ogg"
 
 -- zona invisible: al pisarla se abre un diálogo (texto puede ser un string o una lista de strings)
-local function disparador(tx, ty, tw, th, texto)
-    return { tipo = "disparador", x = tx * T, y = ty * T, w = tw * T, h = th * T, texto = texto }
+local function disparador(tx, ty, tw, th, texto, visible)
+    return { tipo = "disparador", x = tx * T, y = ty * T, w = tw * T, h = th * T, texto = texto, visible = visible }
 end
+-- local function disparador(tx, ty, tw, th, texto)
+--     return { tipo = "disparador", x = tx * T, y = ty * T, w = tw * T, h = th * T, texto = texto }
+-- end
 
 -- objeto recogible del puzzle: item = nombre; sprite opcional (por defecto assets/item_<item>.png)
 local function objeto(tx, ty, item, sprite)
@@ -77,7 +80,7 @@ local lista = {
     -- ===== NUEVAS SALAS =====
 
     sala("nivelB1", "Nivel B1",
-        { disparador(14, 8, 2, 1, "Yo soy yo... yo soy Vos, somos todos y uno, y aún así debemos continuar") },
+        { disparador(14, 8, 2, 1, "Yo soy yo... yo soy Vos, somos todos y uno, y aún así debemos continuar",true) },
         { mapa = "mapa/nivelB1.lua", siguiente = "nivelB2", musica = MUSICA_B,
           animacion = { patron = "assets/anim1/frame%02d.png", frames = 13, fps = 8 } }),
 
