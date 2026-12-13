@@ -37,8 +37,8 @@ return {
             "Despues de eso, nada puede hacerte sentir menos",
         },
     },
-    ultimoself = {
-        sprite = "assets/ultimoself.png", tira = { frames = 2, fps = 2 },
+    cajasangre = {
+        sprite = "assets/cajasangre.png", tira = { frames = 2, fps = 2 },
         lineas = {
             "Braun Wie, No será Brownie??",
             "Yo que vos averiguaría... ",

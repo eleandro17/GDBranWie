@@ -31,10 +31,10 @@
   <object id="65" x="232.25" y="1.5" width="7.5" height="134.25"/>
   <object id="66" x="0.25" y="0.25" width="7.25" height="77.0833"/>
   <object id="67" x="0.25" y="80" width="8.25" height="54.5"/>
-  <object id="68" x="10.5" y="128.5" width="220.5" height="6.5"/>
+  <object id="68" x="10.5" y="121.805" width="220.5" height="13.1946"/>
   <object id="69" x="9" y="0.5" width="222" height="9"/>
-  <object id="80" x="138.471" y="11.275" width="66.9456" height="34.1775"/>
-  <object id="81" x="207.883" y="70.8214" width="22.9024" height="56.7276"/>
+  <object id="80" x="140.937" y="11.275" width="51.4424" height="57.4323"/>
+  <object id="81" x="210.702" y="63.7745" width="20.0836" height="56.7276"/>
  </objectgroup>
  <objectgroup id="5" name="puerta">
   <object id="70" x="208.048" y="15.9142" width="15" height="16">
@@ -50,6 +50,6 @@
   <object id="82" name="nivelC1" x="183.572" y="103.942" width="8.80863" height="8.10394"/>
  </objectgroup>
  <objectgroup id="10" name="npc">
-  <object id="83" name="Oiseaux" x="167.716" y="49.3283" width="7.7516" height="5.98987"/>
+  <object id="83" name="Oiseaux" x="66.9452" y="45.4525" width="7.7516" height="5.98987"/>
  </objectgroup>
 </map>

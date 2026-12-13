@@ -66,8 +66,22 @@ return {
         },
     },
     visionarte = {
-        titulo = "Vision de Arte",
-        paginas = { { texto = "Acá se piensa el arte como un todo, la imagen, el sonido", imagen = "assets/jugador.png", filtro = "nearest" } },
+         titulo = "Vision de Arte",
+         paginas = {
+            {texto = [[
+La visión de arte implica varios planos de la imagen, la visual, la sonora, la simbólica, lo kinético, etc.
+
+-La dimensión visual viene de una investigación previa aún no cerrada sobre la naturaleza matricial acerca del pensamiento-imagen. La inspiración en los trabajos textiles de las mujeres en la latinoamerica precolonial en las culturas  originarias del planeta en general, incluyendo (tal vez) las culturas animales.
+La influencia de Halcón y Puma ( NIEBLA games ) ya tiene bastante de esta mirada.
+
+
+]] },
+{texto = [[
+
+- La visión de arte también esta compuesta por el arte sonoro, la representación de una intimidad kinética entre el gamer y el artesano y los relatos que de ellos necesiten surgir. Las grabaciones de campo, la síntesis sonora, y las narrativas tecnoestéticas que de ellas necesiten emerger.
+
+]] }
+}
     },
     musica = {
         titulo = "Diseño sonoro",
@@ -87,10 +101,47 @@ return {
             { texto = "GeminI esta en inglés... \n\n ... \n\n Continuará..." },
         },
     },
+    nivelB3 = {
+        titulo = "Plataforma y tecnología",
+        paginas = {
+            { titulo = "Plataformas",
+              texto = "PC: Linux, Windows y Mac. Se distribuye en Steam e itch.io, con una demo gratuita en itch.io." },
+            { titulo = "Tecnologia",
+              texto = "Motor LÖVE 11.5, programado en Lua. Mapas hechos en Tiled, dibujos en LibreSprite y Blender y audio en Ardour. Todas son herramientas libres o gratuitas." },
+            { titulo = "Distribucion",
+              texto = "Un archivo .love que corre en cualquier sistema con LÖVE, y un ejecutable propio para Windows." },
+                    },
+    },
         nivelB8 = {
         titulo = "Que hay por delante?",
         paginas = {
             { texto = "Gemini ... Lingera?? \n Que tendrá que ver conmigo??" },
         },
+    },
+    nivelC1 = {
+        titulo = "Audiencia Objetivo",
+        paginas = {
+            { titulo = "Audiencia Objetivo",
+              texto = "Perfil Primario: Jugadores de 18 a 45 años que disfrutan de la narrativa indie, los juegos de culto y las historias sobre identidad, y que valoran más una voz propia que la dificultad. Son hispanohablantes, con el español argento como centralidad, pero inclusiva. Elcódigo idiomático propone a la vez cierto grado de 'investigación' ." },
+            { titulo = "Perfil Secundario",
+              texto = "Público internacional no hispanohablante de aventuras narrativas y juegos de RPG Maker y estética de culto, que llega a través de la traducción al inglés." },
+            { titulo = "Distribucion excluyente??",
+              texto = "Para quién no es: Quien busca combate, progresión de estadísticas o grandes mundos abiertos." },
+                    },
+    },
+    nivelC2 = {
+        titulo = "Alcance ",
+        paginas = {
+            { titulo = "Alcance",
+              texto = [[ Una version completa propone: 
+- 96 salas en 4 capitulos totales.
+              
+- Una version traducida al ingles para completar la audiencia objetivo.
+               
+- Varias cadenas de puzzles, con otras recetas y transformaciones
+
+- Mas de un final posible, y la posibilidad de guardar progreso.
+]] }
+                    },
     },
 }

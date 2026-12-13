@@ -9,8 +9,8 @@ return {
   height = 17,
   tilewidth = 8,
   tileheight = 8,
-  nextlayerid = 7,
-  nextobjectid = 73,
+  nextlayerid = 8,
+  nextobjectid = 74,
   properties = {},
   tilesets = {
     {
@@ -232,6 +232,36 @@ return {
           properties = {
             ["desde"] = "presentacion1"
           }
+        }
+      }
+    },
+    {
+      type = "objectgroup",
+      draworder = "topdown",
+      id = 7,
+      name = "ficha",
+      class = "",
+      visible = true,
+      opacity = 1,
+      offsetx = 0,
+      offsety = 0,
+      parallaxx = 1,
+      parallaxy = 1,
+      properties = {},
+      objects = {
+        {
+          id = 73,
+          name = "nivelB3",
+          type = "",
+          shape = "rectangle",
+          x = 96.0605,
+          y = 31.768,
+          width = 8.69839,
+          height = 8.3202,
+          rotation = 0,
+          opacity = 1,
+          visible = true,
+          properties = {}
         }
       }
     }

@@ -55,6 +55,6 @@
   </object>
  </objectgroup>
  <objectgroup id="7" name="ficha">
-  <object id="74" name="nivelC2" x="13" y="66" width="10.6667" height="11.3333"/>
+  <object id="74" name="nivelC2" x="177.277" y="112.175" width="10.6667" height="11.3333"/>
  </objectgroup>
 </map>

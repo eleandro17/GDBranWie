@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="17" tilewidth="8" tileheight="8" infinite="0" nextlayerid="7" nextobjectid="73">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="30" height="17" tilewidth="8" tileheight="8" infinite="0" nextlayerid="8" nextobjectid="74">
  <editorsettings>
   <export format="lua"/>
  </editorsettings>
@@ -53,5 +53,8 @@
     <property name="desde" value="presentacion1"/>
    </properties>
   </object>
+ </objectgroup>
+ <objectgroup id="7" name="ficha">
+  <object id="73" name="nivelB3" x="96.0605" y="31.768" width="8.69839" height="8.3202"/>
  </objectgroup>
 </map>

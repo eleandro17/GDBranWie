@@ -248,22 +248,7 @@ return {
       parallaxx = 1,
       parallaxy = 1,
       properties = {},
-      objects = {
-        {
-          id = 76,
-          name = "nivelC3",
-          type = "",
-          shape = "rectangle",
-          x = 206.5,
-          y = 80.1666,
-          width = 20.3333,
-          height = 13.6667,
-          rotation = 0,
-          opacity = 1,
-          visible = true,
-          properties = {}
-        }
-      }
+      objects = {}
     },
     {
       type = "objectgroup",
@@ -284,8 +269,8 @@ return {
           name = "pescador",
           type = "",
           shape = "rectangle",
-          x = 127.333,
-          y = 51.8333,
+          x = 136.833,
+          y = 52.3333,
           width = 9,
           height = 7.66667,
           rotation = 0,

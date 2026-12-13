@@ -144,7 +144,7 @@ return {
           shape = "rectangle",
           x = 9.33333,
           y = 82.833,
-          width = 187.667,
+          width = 110.334,
           height = 12.1667,
           rotation = 0,
           opacity = 1,
@@ -248,22 +248,7 @@ return {
       parallaxx = 1,
       parallaxy = 1,
       properties = {},
-      objects = {
-        {
-          id = 76,
-          name = "nivelC4",
-          type = "",
-          shape = "rectangle",
-          x = 206.5,
-          y = 80.1666,
-          width = 20.3333,
-          height = 13.6667,
-          rotation = 0,
-          opacity = 1,
-          visible = true,
-          properties = {}
-        }
-      }
+      objects = {}
     },
     {
       type = "objectgroup",
@@ -281,11 +266,11 @@ return {
       objects = {
         {
           id = 78,
-          name = "ultimoself",
+          name = "cajasangre",
           type = "",
           shape = "rectangle",
-          x = 143.333,
-          y = 112,
+          x = 153,
+          y = 105.333,
           width = 9,
           height = 7.66667,
           rotation = 0,

@@ -54,10 +54,8 @@
    </properties>
   </object>
  </objectgroup>
- <objectgroup id="7" name="ficha">
-  <object id="76" name="nivelC3" x="206.5" y="80.1666" width="20.3333" height="13.6667"/>
- </objectgroup>
+ <objectgroup id="7" name="ficha"/>
  <objectgroup id="8" name="npc">
-  <object id="78" name="pescador" x="127.333" y="51.8333" width="9" height="7.66667"/>
+  <object id="78" name="pescador" x="136.833" y="52.3333" width="9" height="7.66667"/>
  </objectgroup>
 </map>
